@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Schule &amp; Beruf — тренажёр B2</title>
+<meta name="claude:search" content="Тренажёр немецкой лексики уровня B2 по теме «Школа и профессии» (Erkundungen B2). Карточки, тест с вариантами, письменный ввод, тренажёр артиклей der/die/das, конструктор предложений и грамматический мини-тест. Похож на Quizlet или Anki.">
+<style>
+:root{--bg:#f3f6f1;--card:#fff;--ink:#1d2a22;--mute:#5d6b62;--line:#d5ddd3;--acc:#1f7a4d;--accI:#fff;--ok:#1f7a4d;--bad:#b3362b;--okbg:#dff2e6;--badbg:#f8dedb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a15;--card:#1b261f;--ink:#e6efe8;--mute:#9bab9f;--line:#2f3f35;--acc:#5fcf94;--accI:#0d1a12;--ok:#5fcf94;--bad:#ff8a7d;--okbg:#1d3a28;--badbg:#44211d}}
+:root[data-theme="dark"]{--bg:#121a15;--card:#1b261f;--ink:#e6efe8;--mute:#9bab9f;--line:#2f3f35;--acc:#5fcf94;--accI:#0d1a12;--ok:#5fcf94;--bad:#ff8a7d;--okbg:#1d3a28;--badbg:#44211d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,"Times New Roman",serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.6rem;margin:4px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 16px;font-family:system-ui,sans-serif;font-size:.9rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;font-family:system-ui,sans-serif}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;border-radius:8px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button[aria-selected=true]{background:var(--acc);color:var(--accI);border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:10px}
+.big{font-size:1.5rem;line-height:1.3;margin:8px 0 16px;min-height:4.2rem}
+.btn{font:600 .95rem system-ui,sans-serif;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin:4px 6px 4px 0}
+.btn.p{background:var(--acc);color:var(--accI);border-color:var(--acc)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;font-size:1rem}
+.ok{background:var(--okbg)!important;border-color:var(--ok)!important}
+.bad{background:var(--badbg)!important;border-color:var(--bad)!important}
+.stat{display:flex;justify-content:space-between;font:.85rem system-ui,sans-serif;color:var(--mute)}
+.msg{min-height:1.6rem;font-family:system-ui,sans-serif;font-size:.95rem;margin-top:8px}
+input[type=text]{width:100%;font:1.1rem Georgia,serif;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:46px;padding:8px;border:1px dashed var(--line);border-radius:8px;margin:8px 0}
+.chip{font:1rem Georgia,serif;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+.art{display:flex;gap:8px}.art .btn{flex:1;font-size:1.1rem}
+.card{cursor:pointer;text-align:center;padding:36px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:150px;display:flex;align-items:center;justify-content:center}
+.card small{display:block;color:var(--mute);font:.8rem system-ui,sans-serif;margin-top:8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Schule und Beruf</h1>
+<p class="sub">Тренажёр лексики Erkundungen B2 · глава «Rückblick D1»</p>
+<nav id="nav" role="tablist"></nav>
+<div id="app" class="panel" aria-live="polite"></div>
+</main>
+<script>
+const V=[
+["eine weiterführende Schule besuchen","посещать среднюю школу"],
+["am ersten Schultag eine Schultüte bekommen","получить «школьный кулёк» в первый школьный день"],
+["Nachhilfeunterricht geben","давать репетиторство"],
+["einen Aufsatz schreiben","писать сочинение"],
+["ein gutes Zeugnis erhalten","получить хороший табель"],
+["jemanden beim Abschreiben erwischen","поймать кого-то на списывании"],
+["sich auf eine Prüfung vorbereiten","готовиться к экзамену"],
+["durch eine Prüfung fallen","провалить экзамен"],
+["in die nächste Klasse versetzt werden","быть переведённым в следующий класс"],
+["sitzen bleiben","остаться на второй год"],
+["die Schule schwänzen","прогуливать школу"],
+["das Abitur bestehen","сдать экзамены на аттестат зрелости"],
+["die Schulausbildung abschließen","закончить школьное образование"],
+["für die Schulpolitik zuständig sein","отвечать за школьную политику"],
+["ein Praktikum absolvieren","пройти практику"],
+["Erfahrungen sammeln","набираться опыта"],
+["Wehrdienst leisten","служить в армии"],
+["ein Studium unterbrechen","прервать учёбу"],
+["sich weiterbilden","повышать квалификацию"],
+["an einem Kurs teilnehmen","участвовать в курсе"],
+["Unterricht vor- und nachbereiten","готовить уроки и обрабатывать их после проведения"],
+["Klassenarbeiten korrigieren und benoten","проверять и оценивать классные работы"],
+["Elternsprechtage organisieren","организовывать родительские дни"],
+["Es gibt einen sehr großen Lehrermangel","наблюдается острая нехватка учителей"],
+["an die Grenzen der Belastbarkeit kommen","достигать предела выносливости"],
+["die Attraktivität des Berufs erhöhen","повышать привлекательность профессии"],
+["Seiteneinsteiger qualifizieren","обучать специалистов из других сфер"],
+["Proben aus Böden entnehmen","брать пробы из почвы"],
+["Behörden und Kunden beraten","консультировать ведомства и клиентов"],
+["Fehler beheben","устранять ошибки"],
+["Prozesse vereinfachen und optimieren","упрощать и оптимизировать процессы"],
+["einen Bedarf kalkulieren","рассчитывать потребность"],
+["Überzeugungsarbeit leisten","проводить разъяснительную работу"],
+["verschiedene Interessen in Einklang bringen","согласовывать различные интересы"],
+["Medikamente verabreichen","давать лекарства"],
+["seinen Lebensunterhalt bestreiten können","быть в состоянии обеспечивать себя"],
+["über eine ausreichende Zahl an Fans verfügen","иметь достаточное количество фанатов"],
+["Werbeverträge abschließen","заключать рекламные контракты"],
+["den Markt für gesättigt halten","считать рынок насыщенным"],
+["um Aufmerksamkeit konkurrieren","бороться за внимание"],
+["befristete Arbeitsverträge","срочные трудовые договоры"],
+["Pausenzeiten einhalten","соблюдать время перерывов"],
+["eine Probezeit haben","иметь испытательный срок"],
+["zur Mehrarbeit verpflichtet sein","быть обязанным выполнять сверхурочную работу"],
+["etwas mit dem Arbeitgeber abstimmen","согласовывать что-либо с работодателем"],
+["Etwas liegt im Ermessen des Arbeitgebers","что-либо остаётся на усмотрение работодателя"],
+["das Arbeitsverhältnis kündigen","расторгнуть трудовые отношения"],
+["sich um eine Stelle bewerben","подавать заявку на вакансию"],
+["über profunde Fachkenntnisse verfügen","обладать глубокими профессиональными знаниями"],
+["eine Zusatzqualifikation machen","получать дополнительную квалификацию"],
+["eine ehrenamtliche Tätigkeit ausüben","заниматься волонтёрской деятельностью"],
+["Konzepte entwickeln","разрабатывать концепции"],
+["Präsentationen erarbeiten","готовить презентации"],
+["Produkte vermarkten","продвигать продукты"],
+["Kosten kalkulieren","рассчитывать затраты"],
+["eine Abteilung leiten","руководить отделом"]];
+const N=[["Schüler","der","ученик"],["Schülerin","die","ученица"],["Zeugnis","das","табель, аттестат"],["Prüfung","die","экзамен"],["Aufsatz","der","сочинение"],["Diktat","das","диктант"],["Abitur","das","аттестат зрелости"],["Schultüte","die","школьный кулёк"],["Nachhilfeunterricht","der","репетиторство"],["Wehrdienst","der","военная служба"],["Praktikum","das","практика"],["Studium","das","учёба в вузе"],["Ausbildung","die","профессиональное обучение"],["Lehrermangel","der","нехватка учителей"],["Elternsprechtag","der","родительский день"],["Klassenarbeit","die","классная работа"],["Probezeit","die","испытательный срок"],["Arbeitgeber","der","работодатель"],["Arbeitnehmer","der","работник"],["Gehalt","das","зарплата"],["Konto","das","счёт"],["Lebenslauf","der","резюме"],["Stelle","die","вакансия, место"],["Erfahrung","die","опыт"],["Medikament","das","лекарство"],["Behandlung","die","лечение"],["Bedarf","der","потребность"],["Öffentlichkeit","die","общественность"],["Markt","der","рынок"],["Aufmerksamkeit","die","внимание"],["Lebensunterhalt","der","средства к существованию"],["Werbung","die","реклама"],["Einnahmequelle","die","источник дохода"],["Traumberuf","der","работа мечты"],["Projekt","das","проект"],["Abteilung","die","отдел"],["Arbeitsverhältnis","das","трудовые отношения"],["Konzept","das","концепция"],["Kunde","der","клиент"],["Lieferant","der","поставщик"],["Veranstaltung","die","мероприятие"],["Gerät","das","прибор"],["Fehler","der","ошибка"]];
+const G=[
+["Ich bereite mich ___ die Prüfung vor.",["auf","für","an"],"auf","sich vorbereiten auf + Akk."],
+["Er ist durch die Prüfung ___.",["gefallen","gefällt","gefalle"],"gefallen","durchfallen → ist durchgefallen"],
+["Sie bewirbt sich ___ eine Stelle.",["um","zu","bei"],"um","sich bewerben um + Akk."],
+["Nach ___ Schule mache ich ein Praktikum.",["der","die","dem"],"der","nach + Dativ; Schule — feminin → der"],
+["Ich habe das Abitur ___.",["bestanden","bestehen","bestand"],"bestanden","Perfekt: habe … bestanden"],
+["Sie arbeitet ___ Managerin bei einer Firma.",["als","wie","bei"],"als","als + профессия"],
+["Er ist ___ Mehrarbeit verpflichtet.",["zur","zu","zum"],"zur","verpflichtet zu + Dativ; zu + der = zur"],
+["Die Schülerin wurde in die nächste Klasse ___.",["versetzt","versetzen","versetzte"],"versetzt","Passiv: wurde + Partizip II"],
+["Er verfügt ___ profunde Fachkenntnisse.",["über","von","mit"],"über","verfügen über + Akk."],
+["Ich beschäftige mich ___ Thema Werbung.",["mit dem","mit der","mit den"],"mit dem","mit + Dativ; Thema — das → dem"],
+["Das Gehalt wird ___ Konto überwiesen.",["auf das","auf dem","auf der"],"auf das","überweisen auf + Akk. (куда?)"],
+["Der Lehrer ___ viele Klassenarbeiten korrigieren.",["muss","müssen","musst"],"muss","3-е лицо ед. числа: er muss"],
+["Der Chef ___ den Vertrag gekündigt.",["hat","ist","wird"],"hat","kündigen образует Perfekt с haben"],
+["Wir ___ uns um die Kunden kümmern.",["müssen","muss","müsst"],"müssen","wir → müssen"]];
+const $=s=>document.querySelector(s),sh=a=>[...a].sort(()=>Math.random()-.5),pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>s.toLowerCase().replace(/[^a-zäöüß ]/g,"").replace(/\s+/g," ").trim();
+let S={};try{S=JSON.parse(localStorage.getItem("b2")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("b2",JSON.stringify(S))}catch(e){}};
+const sc=(k,ok)=>{S[k]=S[k]||[0,0];S[k][1]++;if(ok)S[k][0]++;save()};
+const stat=k=>{const a=S[k]||[0,0];return `<div class="stat"><span>Верно: ${a[0]} из ${a[1]}</span><span>${k}</span></div>`};
+const tabs=[["cards","Карточки"],["quiz","Выбор перевода"],["type","Письмо"],["art","Артикли"],["build","Конструктор"],["gram","Грамматика"]];
+let mode="cards";
+$("#nav").innerHTML=tabs.map(t=>`<button role="tab" data-m="${t[0]}">${t[1]}</button>`).join("");
+$("#nav").onclick=e=>{const m=e.target.dataset.m;if(m){mode=m;go()}};
+function go(){document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===mode));({cards,quiz,type,art,build,gram})[mode]()}
+const A=$("#app");
+function cards(){let q=sh(V),i=0,f=false;const r=()=>{const c=q[i%q.length];A.innerHTML=`<div class="stat"><span>${i%q.length+1} / ${q.length}</span><span>Нажмите на карточку</span></div><div class="card" id="c" tabindex="0" role="button"><div>${f?c[1]:c[0]}<small>${f?"перевод":"Deutsch"}</small></div></div><div><button class="btn" id="b1">Ещё раз</button><button class="btn p" id="b2">Знаю</button></div>`;
+$("#c").onclick=()=>{f=!f;r()};$("#c").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f=!f;r()}};
+$("#b1").onclick=()=>{q.push(c);f=false;i++;r()};$("#b2").onclick=()=>{f=false;i++;r()}};r()}
+function quiz(){const c=pick(V),d=Math.random()<.5,qa=d?0:1,aa=d?1:0;const o=sh([c,...sh(V.filter(x=>x!==c)).slice(0,3)]);
+A.innerHTML=stat("Выбор")+`<p class="big">${c[qa]}</p><div class="opts">${o.map((x,i)=>`<button class="btn opt" data-i="${i}">${x[aa]}</button>`).join("")}</div><div class="msg"></div>`;
+A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=o[b.dataset.i]===c;sc("Выбор",ok);A.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(o[x.dataset.i]===c)x.classList.add("ok")});if(!ok)b.classList.add("bad");A.querySelector(".msg").innerHTML=`<button class="btn p" id="nx">Дальше</button>`;$("#nx").onclick=quiz;$("#nx").focus()})}
+function type(){const c=pick(V);A.innerHTML=stat("Письмо")+`<p class="big">${c[1]}</p><input type="text" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Немецкий вариант"><div><button class="btn p" id="ck">Проверить</button><button class="btn" id="hn">Подсказка</button></div><div class="msg"></div>`;
+const m=A.querySelector(".msg");let done=false;const ck=()=>{if(done){type();return}const ok=norm($("#in").value)===norm(c[0]);sc("Письмо",ok);done=true;m.innerHTML=ok?`<b style="color:var(--ok)">Верно!</b>`:`<b style="color:var(--bad)">Не совсем.</b> Правильно: ${c[0]}`;$("#ck").textContent="Дальше"};
+$("#ck").onclick=ck;$("#in").onkeydown=e=>{if(e.key==="Enter")ck()};$("#hn").onclick=()=>{m.textContent="Начало: "+c[0].split(" ").slice(0,2).join(" ")+" …"};$("#in").focus()}
+function art(){const c=pick(N);A.innerHTML=stat("Артикли")+`<p class="big">___ ${c[0]}<br><small style="font:.9rem system-ui;color:var(--mute)">${c[2]}</small></p><div class="art">${["der","die","das"].map(a=>`<button class="btn" data-a="${a}">${a}</button>`).join("")}</div><div class="msg"></div>`;
+A.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const ok=b.dataset.a===c[1];sc("Артикли",ok);A.querySelectorAll("[data-a]").forEach(x=>{x.disabled=true;if(x.dataset.a===c[1])x.classList.add("ok")});if(!ok)b.classList.add("bad");A.querySelector(".msg").innerHTML=`${c[1]} ${c[0]} — ${c[2]}<br><button class="btn p" id="nx">Дальше</button>`;$("#nx").onclick=art;$("#nx").focus()})}
+function build(){const c=pick(V.filter(x=>{const n=x[0].split(" ").length;return n>=3&&n<=7})),w=c[0].split(" ");let pool=sh(w.map((t,i)=>({t,i}))),ans=[];
+const r=(res)=>{A.innerHTML=stat("Конструктор")+`<p class="big" style="min-height:0">${c[1]}</p><div class="chips" id="an">${ans.map((x,k)=>`<button class="chip" data-k="${k}">${x.t}</button>`).join("")}</div><div class="chips" style="border:0;padding:0">${pool.map((x,k)=>`<button class="chip" data-p="${k}">${x.t}</button>`).join("")}</div><div><button class="btn p" id="ck">Проверить</button><button class="btn" id="sk">Другое</button></div><div class="msg">${res||""}</div>`;
+A.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ans.push(pool.splice(b.dataset.p,1)[0]);r()});
+A.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{pool.push(ans.splice(b.dataset.k,1)[0]);r()});
+$("#sk").onclick=build;$("#ck").onclick=()=>{const ok=ans.map(x=>x.t).join(" ")===c[0];if(ans.length<w.length&&!ok){r("Используйте все слова.");return}sc("Конструктор",ok);r(ok?`<b style="color:var(--ok)">Верно!</b> <button class="btn p" id="nx">Дальше</button>`:`<b style="color:var(--bad)">Не совсем.</b> Правильно: ${c[0]} <button class="btn p" id="nx">Дальше</button>`);$("#nx").onclick=build}};r()}
+let gq=[],gi=0,gs=0;
+function gram(){if(!gq.length||gi>=gq.length){if(gq.length&&gi>=gq.length){A.innerHTML=`<p class="big">Результат: ${gs} из ${gq.length}</p><button class="btn p" id="rs">Пройти заново</button>`;$("#rs").onclick=()=>{gq=[];gram()};return}gq=sh(G).slice(0,10);gi=0;gs=0}
+const q=gq[gi],o=sh(q[1]);A.innerHTML=`<div class="stat"><span>Вопрос ${gi+1} / ${gq.length}</span><span>Мини-тест</span></div><p class="big">${q[0]}</p><div class="opts">${o.map(x=>`<button class="btn opt">${x}</button>`).join("")}</div><div class="msg"></div>`;
+A.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.textContent===q[2];if(ok)gs++;sc("Грамматика",ok);A.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===q[2])x.classList.add("ok")});if(!ok)b.classList.add("bad");A.querySelector(".msg").innerHTML=`${q[3]}<br><button class="btn p" id="nx">Дальше</button>`;$("#nx").onclick=()=>{gi++;gram()};$("#nx").focus()})}
+go();
+</script>
+</body>
+</html>
